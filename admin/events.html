@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event | EVENTRA Admin</title>
+  <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../node_modules/admin-lte/dist/css/adminlte.min.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <div class="app-wrapper" id="app-wrapper">
+
+    <main class="app-main">
+      <div class="app-content-header">
+        <div class="container-fluid"><h3 class="mb-0">Event</h3></div>
+      </div>
+
+      <div class="app-content">
+        <div class="container-fluid">
+
+          <div id="alert-area"></div>
+
+          <div class="card">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <input id="cari" type="search" class="form-control" style="max-width: 280px" placeholder="Cari nama event...">
+              <button id="btn-tambah" type="button" class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i> Tambah Event
+              </button>
+            </div>
+            <div class="card-body p-0 table-responsive">
+              <table class="table table-striped table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th style="width: 70px">ID</th>
+                    <th>Nama Event</th>
+                    <th>Tanggal</th>
+                    <th>Lokasi</th>
+                    <th>Kategori</th>
+                    <th>Status</th>
+                    <th style="width: 190px">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tabel-event"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Modal tambah / edit -->
+  <div class="modal fade" id="modal-form" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <form id="form-event" novalidate class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-judul">Tambah Event</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="event-id">
+          <div class="row g-3">
+
+            <div class="col-12">
+              <label for="event-nama" class="form-label">Nama Event</label>
+              <input id="event-nama" type="text" class="form-control" maxlength="100">
+              <div id="event-nama-error" class="invalid-feedback"></div>
+            </div>
+
+            <div class="col-12">
+              <label for="event-deskripsi" class="form-label">Deskripsi</label>
+              <textarea id="event-deskripsi" class="form-control" rows="3"></textarea>
+              <div id="event-deskripsi-error" class="invalid-feedback"></div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="event-tanggal" class="form-label">Tanggal</label>
+              <input id="event-tanggal" type="date" class="form-control">
+              <div id="event-tanggal-error" class="invalid-feedback"></div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="event-lokasi" class="form-label">Lokasi</label>
+              <input id="event-lokasi" type="text" class="form-control" maxlength="100">
+              <div id="event-lokasi-error" class="invalid-feedback"></div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="event-harga" class="form-label">Harga (Rp)</label>
+              <input id="event-harga" type="number" min="0" step="1" class="form-control">
+              <div id="event-harga-error" class="invalid-feedback"></div>
+              <div class="form-text">Isi 0 untuk event gratis.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="event-kategori" class="form-label">Kategori</label>
+              <select id="event-kategori" class="form-select"></select>
+              <div id="event-kategori-error" class="invalid-feedback"></div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="event-status" class="form-label">Status</label>
+              <select id="event-status" class="form-select">
+                <option value="Aktif">Aktif</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+              <div id="event-status-error" class="invalid-feedback"></div>
+            </div>
+
+            <div class="col-12">
+              <label for="event-gambar" class="form-label">Gambar</label>
+              <input id="event-gambar" type="text" class="form-control" placeholder="assets/img/nama-file.jpg">
+              <div id="event-gambar-error" class="invalid-feedback"></div>
+              <div class="form-text">Isi URL atau nama file dari folder assets/img. Boleh dikosongkan.</div>
+              <img id="gambar-preview" class="img-thumbnail mt-2 d-none" style="max-height: 120px" alt="Pratinjau gambar">
+            </div>
+
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal konfirmasi hapus -->
+  <div class="modal fade" id="modal-hapus" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Konfirmasi Hapus</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">Yakin ingin menghapus event <strong id="hapus-nama"></strong>?</p>
+          <p id="hapus-catatan" class="mb-0 mt-2 text-secondary"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="button" id="btn-konfirmasi-hapus" class="btn btn-danger">Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/admin/tables.js"></script>
+  <script src="../js/admin/layout-admin.js"></script>
+  <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../node_modules/admin-lte/dist/js/adminlte.min.js"></script>
+  <script src="../js/admin/events-admin.js"></script>
+</body>
+</html>

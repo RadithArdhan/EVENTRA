@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | EVENTRA Admin</title>
+  <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../node_modules/admin-lte/dist/css/adminlte.min.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <div class="app-wrapper" id="app-wrapper">
+
+    <!-- Header & sidebar disisipkan oleh layout-admin.js di sini -->
+
+    <main class="app-main">
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <h3 class="mb-0">Dashboard</h3>
+        </div>
+      </div>
+
+      <div class="app-content">
+        <div class="container-fluid">
+
+          <!-- Empat kartu statistik -->
+          <div class="row">
+            <div class="col-lg-3 col-6">
+              <div class="small-box text-bg-primary">
+                <div class="inner"><h3 id="stat-event">0</h3><p>Total Event</p></div>
+                <a href="events.html" class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">Kelola event <i class="bi bi-arrow-right-circle"></i></a>
+              </div>
+            </div>
+            <div class="col-lg-3 col-6">
+              <div class="small-box text-bg-success">
+                <div class="inner"><h3 id="stat-peserta">0</h3><p>Total Peserta</p></div>
+                <a href="participants.html" class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">Lihat peserta <i class="bi bi-arrow-right-circle"></i></a>
+              </div>
+            </div>
+            <div class="col-lg-3 col-6">
+              <div class="small-box text-bg-secondary">
+                <div class="inner"><h3 id="stat-pendaftaran">0</h3><p>Total Pendaftaran</p></div>
+                <a href="registrations.html" class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">Lihat pendaftaran <i class="bi bi-arrow-right-circle"></i></a>
+              </div>
+            </div>
+            <div class="col-lg-3 col-6">
+              <div class="small-box text-bg-dark">
+                <div class="inner"><h3 id="stat-promosi">0</h3><p>Promosi Aktif</p></div>
+                <a href="promotions.html" class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">Kelola promosi <i class="bi bi-arrow-right-circle"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel pendaftaran terbaru -->
+          <div class="card mt-3">
+            <div class="card-header"><h3 class="card-title">Pendaftaran Terbaru</h3></div>
+            <div class="card-body p-0 table-responsive">
+              <table class="table table-striped table-hover mb-0">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nama Peserta</th>
+                    <th>Event</th>
+                    <th>Tanggal Daftar</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tabel-terbaru"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Urutan penting: layout-admin.js harus SEBELUM adminlte.min.js -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/admin/layout-admin.js"></script>
+  <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../node_modules/admin-lte/dist/js/adminlte.min.js"></script>
+  <script>
+    // ===== Kartu statistik =====
+    document.getElementById("stat-event").textContent = getData("events").length;
+    document.getElementById("stat-peserta").textContent = getData("participants").length;
+    document.getElementById("stat-pendaftaran").textContent = getData("registrations").length;
+    document.getElementById("stat-promosi").textContent = getData("promotions").filter((p) => p.aktif).length;
+
+    // ===== 5 pendaftaran terbaru (ID terbesar lebih dulu) =====
+    const terbaru = getData("registrations")
+      .sort((a, b) => b.id - a.id)
+      .slice(0, 5);
+
+    const tbody = document.getElementById("tabel-terbaru");
+
+    if (terbaru.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" class="text-center text-secondary py-3">Belum ada pendaftaran</td></tr>`;
+    } else {
+      tbody.innerHTML = terbaru
+        .map((r) => {
+          // Nama peserta dan event diambil lewat ID (relasi antar tabel)
+          const peserta = getItemById("participants", r.participant_id);
+          const ev = getItemById("events", r.event_id);
+          return `
+            <tr>
+              <td>${r.id}</td>
+              <td>${peserta ? escapeHtml(peserta.nama) : "-"}</td>
+              <td>${ev ? escapeHtml(ev.nama) : "-"}</td>
+              <td>${formatTanggal(r.tanggal_daftar)}</td>
+              <td><span class="badge text-bg-success">${escapeHtml(r.status)}</span></td>
+            </tr>`;
+        })
+        .join("");
+    }
+  </script>
+</body>
+</html>

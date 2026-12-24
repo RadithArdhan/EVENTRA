@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENTRA</title>
+</head <link rel="stylesheet" href="../dist/output.css">>
+<body>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EVENTRA | Informasi dan Pendaftaran Event</title>
+  <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body class="flex min-h-screen flex-col bg-gray-50">
+
+  <header id="navbar"></header>
+
+  <main class="flex-1">
+
+    <!-- ===== Hero ===== -->
+    <section class="bg-navy-light">
+      <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 md:grid-cols-2">
+        <div>
+          <h1 class="text-4xl font-bold text-navy md:text-5xl">Temukan Seminar &amp; Event Terbaik</h1>
+          <p class="mt-4 text-lg text-gray-600">
+            EVENTRA membantu kamu menemukan, melihat informasi, dan mendaftar seminar
+            maupun event dalam satu tempat, tanpa ribet.
+          </p>
+          <a href="events.html" class="mt-6 inline-block rounded-lg bg-navy px-6 py-3 font-medium text-white hover:bg-blue-900">Jelajahi Event</a>
+        </div>
+        <!-- Tempat gambar/ilustrasi (placeholder) -->
+        <div class="flex h-64 items-center justify-center rounded-2xl bg-white text-gray-400 ring-1 ring-gray-200">Ilustrasi</div>
+      </div>
+    </section>
+
+    <!-- ===== Informasi singkat platform ===== -->
+    <section class="mx-auto max-w-6xl px-4 py-14">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-xl bg-white p-6 text-center shadow-sm ring-1 ring-gray-200">
+          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-navy-light text-xl">🔎</div>
+          <h3 class="font-semibold text-gray-900">Temukan Event</h3>
+          <p class="mt-1 text-sm text-gray-600">Jelajahi berbagai seminar dan event dari beragam kategori.</p>
+        </div>
+        <div class="rounded-xl bg-white p-6 text-center shadow-sm ring-1 ring-gray-200">
+          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-navy-light text-xl">📝</div>
+          <h3 class="font-semibold text-gray-900">Daftar Mudah</h3>
+          <p class="mt-1 text-sm text-gray-600">Isi satu form singkat, tanpa perlu membuat akun terlebih dulu.</p>
+        </div>
+        <div class="rounded-xl bg-white p-6 text-center shadow-sm ring-1 ring-gray-200">
+          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-navy-light text-xl">📋</div>
+          <h3 class="font-semibold text-gray-900">Informasi Jelas</h3>
+          <p class="mt-1 text-sm text-gray-600">Tanggal, lokasi, dan harga ditampilkan lengkap di setiap event.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Carousel promosi ===== -->
+    <section id="bagian-carousel" class="mx-auto max-w-6xl px-4">
+      <h2 class="mb-4 text-2xl font-bold text-navy">Promosi Event</h2>
+      <div id="carousel" class="relative overflow-hidden rounded-2xl bg-navy">
+        <!-- Deretan slide; digeser ke kiri-kanan lewat JavaScript -->
+        <div id="carousel-track" class="flex transition-transform duration-500"></div>
+
+        <button id="carousel-prev" type="button" aria-label="Slide sebelumnya"
+                class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-xl text-navy hover:bg-white">‹</button>
+        <button id="carousel-next" type="button" aria-label="Slide berikutnya"
+                class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-xl text-navy hover:bg-white">›</button>
+
+        <!-- Titik penanda slide -->
+        <div id="carousel-dots" class="absolute bottom-3 left-0 right-0 flex justify-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ===== Event unggulan ===== -->
+    <section class="mx-auto max-w-6xl px-4 py-14">
+      <div class="mb-6 flex items-end justify-between">
+        <h2 class="text-2xl font-bold text-navy">Event Unggulan</h2>
+        <a href="events.html" class="text-sm font-medium text-navy hover:underline">Lihat semua event →</a>
+      </div>
+      <div id="featured-list" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+  </main>
+
+  <footer id="footer"></footer>
+
+  <!-- Urutan penting: events.js harus sebelum carousel.js (memakai PLACEHOLDER_IMG) -->
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/carousel.js"></script>
+  <script>
+    // 3 event aktif dengan tanggal paling dekat
+    const unggulan = getData("events")
+      .filter((e) => e.status === "Aktif")
+      .sort((a, b) => a.tanggal.localeCompare(b.tanggal))
+      .slice(0, 3);
+    renderEventList("featured-list", unggulan);
+  </script>
+</body>
+</html>

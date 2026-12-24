@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendaftaran Event | EVENTRA</title>
+  <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body class="flex min-h-screen flex-col bg-gray-50">
+
+  <header id="navbar"></header>
+
+  <main class="mx-auto w-full max-w-xl flex-1 px-4 py-10">
+    <div class="rounded-2xl bg-white p-8 shadow-md">
+
+      <!-- Tampilan 1: form -->
+      <section id="bagian-form">
+        <h1 class="text-2xl font-bold text-navy">Pendaftaran Event</h1>
+        <p class="mt-1 mb-6 text-sm text-gray-600">Isi data di bawah ini. Kamu tidak perlu login.</p>
+
+        <form id="form-daftar" novalidate class="space-y-4">
+          <div>
+            <label for="daftar-nama" class="mb-1 block text-sm font-medium text-gray-700">Nama Lengkap</label>
+            <input id="daftar-nama" type="text" class="input-field">
+            <p id="daftar-nama-error" class="field-error hidden"></p>
+          </div>
+          <div>
+            <label for="daftar-email" class="mb-1 block text-sm font-medium text-gray-700">Email</label>
+            <input id="daftar-email" type="email" class="input-field">
+            <p id="daftar-email-error" class="field-error hidden"></p>
+          </div>
+          <div>
+            <label for="daftar-telepon" class="mb-1 block text-sm font-medium text-gray-700">Nomor Telepon</label>
+            <input id="daftar-telepon" type="tel" class="input-field" placeholder="08123456789">
+            <p id="daftar-telepon-error" class="field-error hidden"></p>
+          </div>
+          <div>
+            <label for="daftar-instansi" class="mb-1 block text-sm font-medium text-gray-700">Asal Instansi</label>
+            <input id="daftar-instansi" type="text" class="input-field">
+            <p id="daftar-instansi-error" class="field-error hidden"></p>
+          </div>
+          <div>
+            <label for="daftar-event" class="mb-1 block text-sm font-medium text-gray-700">Pilihan Event</label>
+            <select id="daftar-event" class="input-field">
+              <option value="">Pilih event</option>
+            </select>
+            <p id="daftar-event-error" class="field-error hidden"></p>
+          </div>
+          <button type="submit" class="btn-primary">Daftar</button>
+        </form>
+      </section>
+
+      <!-- Tampilan 2: notifikasi berhasil -->
+      <section id="bagian-sukses" class="hidden text-center">
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-2xl text-green-700">✓</div>
+        <h2 class="text-xl font-semibold text-gray-900">Pendaftaran berhasil!</h2>
+        <p class="mt-2 text-gray-600">
+          Terima kasih, <span id="sukses-nama" class="font-medium"></span>.
+          Kamu terdaftar di <span id="sukses-event" class="font-medium"></span>.
+        </p>
+        <a href="index.html" class="btn-primary mt-6 block">Kembali ke Beranda</a>
+      </section>
+
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

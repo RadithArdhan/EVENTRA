@@ -1,0 +1,21 @@
+{
+  "name": "uiux",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "admin-lte": "^4.10.5",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Warna tema EVENTRA. Setelah ini bisa dipakai sebagai
+   bg-navy, text-navy, bg-navy-light, dst. */
+@theme {
+  --color-navy: #0B2A5B;
+  --color-navy-light: #DCEBFA;
+}
+
+/* Class buatan sendiri yang dipakai ulang di banyak halaman */
+@layer components {
+  .input-field {
+    @apply w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-navy;
+  }
+  .input-error {
+    @apply border-red-500;
+  }
+  .field-error {
+    @apply mt-1 text-sm text-red-600;
+  }
+  .btn-primary {
+    @apply w-full rounded-lg bg-navy px-4 py-2 font-medium text-white hover:bg-blue-900;
+  }
+}

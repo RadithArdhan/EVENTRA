@@ -1,0 +1,44 @@
+/* Menyamakan warna AdminLTE dengan tema EVENTRA (navy #0B2A5B).
+   File ini dimuat SETELAH adminlte.min.css, sehingga aturan di sini menang. */
+
+/* Warna "primary" Bootstrap menjadi navy
+   (dipakai oleh kartu statistik, tautan, dll.) */
+:root {
+  --bs-primary: #0B2A5B;
+  --bs-primary-rgb: 11, 42, 91;
+  --bs-link-color-rgb: 11, 42, 91;
+  --bs-link-hover-color-rgb: 8, 32, 74;
+}
+
+/* Tombol utama (Tambah, Simpan) */
+.btn-primary {
+  --bs-btn-bg: #0B2A5B;
+  --bs-btn-border-color: #0B2A5B;
+  --bs-btn-hover-bg: #08204a;
+  --bs-btn-hover-border-color: #08204a;
+  --bs-btn-active-bg: #08204a;
+  --bs-btn-active-border-color: #08204a;
+  --bs-btn-disabled-bg: #0B2A5B;
+  --bs-btn-disabled-border-color: #0B2A5B;
+}
+
+/* Sidebar dan judul merek */
+.app-sidebar {
+  background-color: #0B2A5B !important;
+}
+.sidebar-brand {
+  background-color: #08204a !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Cincin fokus pada kolom isian dan sakelar */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: #4a6fa5;
+  box-shadow: 0 0 0 0.25rem rgba(11, 42, 91, 0.25);
+}
+.form-check-input:checked {
+  background-color: #0B2A5B;
+  border-color: #0B2A5B;
+}

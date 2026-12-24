@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Event | EVENTRA</title>
+  <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body class="flex min-h-screen flex-col bg-gray-50">
+
+  <header id="navbar"></header>
+
+  <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
+    <a href="events.html" class="text-sm font-medium text-navy hover:underline">← Kembali ke daftar event</a>
+    <!-- Isi halaman dibuat oleh JavaScript di bawah -->
+    <div id="detail" class="mt-6"></div>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/events.js"></script>
+  <script>
+    const wadah = document.getElementById("detail");
+
+    // Ambil ID dari alamat: event-detail.html?id=3 → "3"
+    const idEvent = new URLSearchParams(window.location.search).get("id");
+    const eventData = getItemById("events", idEvent);
+
+    if (!eventData) {
+      // ID tidak ada, salah, atau event sudah dihapus admin
+      wadah.innerHTML = `
+        <div class="rounded-2xl bg-white p-10 text-center shadow-sm ring-1 ring-gray-200">
+          <h1 class="text-2xl font-bold text-gray-900">Event tidak ditemukan</h1>
+          <p class="mt-2 text-gray-600">Event yang kamu cari tidak ada atau sudah dihapus.</p>
+          <a href="events.html" class="mt-6 inline-block rounded-lg bg-navy px-6 py-3 font-medium text-white hover:bg-blue-900">Lihat Semua Event</a>
+        </div>`;
+    } else {
+      document.title = eventData.nama + " | EVENTRA";
+
+      const kategori = getItemById("categories", eventData.category_id);
+      const gratis = Number(eventData.harga) === 0;
+      const selesai = eventData.status === "Selesai";
+
+      const tombol = selesai
+        ? `<span class="inline-block rounded-lg bg-gray-200 px-8 py-3 font-medium text-gray-500">Event sudah selesai</span>`
+        : `<a href="register.html?event=${eventData.id}" class="inline-block rounded-lg bg-navy px-8 py-3 font-medium text-white hover:bg-blue-900">Daftar Sekarang</a>`;
+
+      wadah.innerHTML = `
+        <article class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+          <img src="${escapeHtml(eventData.gambar)}" alt="${escapeHtml(eventData.nama)}"
+               class="h-56 w-full object-cover sm:h-80"
+               onerror="this.onerror=null;this.src=PLACEHOLDER_IMG">
+          <div class="p-6 sm:p-8">
+            <span class="rounded-full bg-navy-light px-3 py-1 text-xs font-medium text-navy">${escapeHtml(kategori ? kategori.nama : "Umum")}</span>
+            <h1 class="mt-3 text-3xl font-bold text-gray-900">${escapeHtml(eventData.nama)}</h1>
+
+            <dl class="mt-6 grid gap-4 sm:grid-cols-3">
+              <div>
+                <dt class="text-sm text-gray-500">Tanggal</dt>
+                <dd class="font-medium text-gray-900">${formatTanggal(eventData.tanggal)}</dd>
+              </div>
+              <div>
+                <dt class="text-sm text-gray-500">Lokasi</dt>
+                <dd class="font-medium text-gray-900">${escapeHtml(eventData.lokasi)}</dd>
+              </div>
+              <div>
+                <dt class="text-sm text-gray-500">Harga</dt>
+                <dd class="font-medium ${gratis ? "text-green-700" : "text-gray-900"}">${gratis ? "Gratis" : formatRupiah(eventData.harga)}</dd>
+              </div>
+            </dl>
+
+            <h2 class="mt-8 text-lg font-semibold text-gray-900">Tentang Event</h2>
+            <p class="mt-2 whitespace-pre-line text-gray-600">${escapeHtml(eventData.deskripsi)}</p>
+
+            <div class="mt-8">${tombol}</div>
+          </div>
+        </article>`;
+    }
+  </script>
+</body>
+</html>
